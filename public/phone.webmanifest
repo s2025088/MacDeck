@@ -1,0 +1,15 @@
+{
+  "id": "/phone",
+  "name": "Mac Deck",
+  "short_name": "Mac Deck",
+  "lang": "ko",
+  "start_url": "/phone",
+  "scope": "/phone",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "/phone-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

@@ -1,0 +1,197 @@
+:root {
+  background:#000; color:#f9fafa; -webkit-text-size-adjust:100%;
+  --u:min(1vh, .45vw);
+  --safe-left:env(safe-area-inset-left,0px); --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px); --safe-top:env(safe-area-inset-top,0px);
+}
+@supports(height:100dvh) { :root { --u:min(1dvh, .45vw) } }
+body {user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+#phone,#pair {height:100vh; height:100dvh}
+#phone {overflow:hidden}
+.glass {
+  border-radius:99px;
+  background:radial-gradient(ellipse 72% 140% at 4% 0%,#b8f6f31e,transparent 75%),
+    linear-gradient(160deg,#ffffff14,transparent 45%,#ffffff08),#121316;
+  box-shadow:inset 0 0 0 1px #fcffff20, inset 1px 1px 1px #ffffff47,
+    inset -1px -1px 1px #ffffff16, inset 0 0 14px #ffffff06;
+}
+.player {display:flex; align-items:center; height:100%; position:relative}
+.artwork {
+  flex:none; margin-left:var(--safe-left); position:relative; isolation:isolate;
+  width:min(100vh,46vw); width:min(100dvh,46vw); height:100%;
+  border-radius:calc(8 * var(--u)); overflow:hidden;
+  background:radial-gradient(ellipse at 8% 15%,#22535b,transparent 85%),
+    linear-gradient(145deg,#0b1721 44%,#262543);
+  display:grid; place-items:center;
+}
+.artwork::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #ffffff17,inset 0 1px 1px #ffffff24;
+}
+#art {position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.vinyl {
+  width:80%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center;
+  background:repeating-radial-gradient(circle closest-side,transparent 0 1.75%,#d1e8ff1a 2%,transparent 2.65% 3%),
+    conic-gradient(from -60deg,#080a0c,#40515c 12%,#0d1116 25%,#06080c 44%,#1c2125 53%,#46585d 62%,#13191d 76%,#080a0c);
+  box-shadow:0 6px 12px #0005, inset 0 0 0 2px #9ebaaa4d, inset 0 0 0 .8vw #0c1013;
+}
+.vinyl::before {
+  content:""; width:39%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle closest-side,#0b141a 0 10%,#c0f9e7 11% 14%,transparent 15%),
+    linear-gradient(145deg,#91f5d7,#38c2a7 75%);
+  box-shadow:0 0 0 .7vw #060b0f;
+}
+.details {
+  flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:space-evenly;
+  padding:var(--safe-top) max(4vw,var(--safe-right)) var(--safe-bottom) 4vw;
+}
+@supports (width:1cqi) {
+  .details {container-type:inline-size}
+  .playing header {--u:min(1dvh,.45vw,1.15cqi)}
+}
+header,.info,#source,.times,.controls,.volume {display:flex; align-items:center}
+header,.times {justify-content:space-between}
+#clock,.times,#percent {font-variant-numeric:tabular-nums}
+#clock {
+  font-size:calc(17.8 * var(--u)); line-height:1; font-weight:610; letter-spacing:-.034em;
+  margin-left:-.04em;
+}
+.info {flex-direction:column; gap:calc(1.8 * var(--u)); align-items:flex-end}
+#date {font-size:calc(4.15 * var(--u)); font-weight:550; letter-spacing:-.035em; white-space:nowrap; color:#d5d6da}
+#source {padding:.4em .84em; font-size:calc(3.65 * var(--u)); font-weight:600; gap:.45em; letter-spacing:-.025em}
+#source svg {width:1.26em; height:1.26em}
+.levels {margin-left:.4em; color:var(--mint)}
+[data-app="spotify"] #youtube,[data-app="youtube"] #spotify {display:none}
+[data-app="youtube"] .levels {color:#ff6579}
+.song {min-width:0}
+#track {
+  overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  overflow-wrap:anywhere; word-break:keep-all; text-align:left;
+  font-size:calc(8.9 * var(--u)); line-height:1.18; font-weight:710; letter-spacing:-.04em;
+}
+#artist {
+  font-size:calc(5.45 * var(--u)); line-height:1.25; margin-top:.32em; letter-spacing:-.025em;
+  text-align:left; font-weight:500; color:#b2b3bb; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+progress {
+  appearance:none; -webkit-appearance:none; display:block; border:0; border-radius:50px; overflow:hidden;
+  height:calc(1.4 * var(--u)); width:100%; background:#343436; color:var(--mint);
+}
+progress::-webkit-progress-bar {background:#343436}
+progress::-webkit-progress-value {background:var(--mint); border-radius:50px}
+progress::-moz-progress-bar {background:var(--mint); border-radius:50px}
+.times {font-weight:550; font-size:calc(3.7 * var(--u)); margin-top:.52em; color:#a6a8ae}
+.transport {display:contents}
+.controls {
+  --button:max(44px,calc(14 * var(--u)));
+  gap:calc(3.4 * var(--u)); padding:calc(1.9 * var(--u));
+}
+#toggle,#fullscreen {
+  flex:none; display:grid; place-items:center; width:var(--button); height:var(--button);
+  border-radius:50%;
+}
+#toggle {
+  background:linear-gradient(150deg,#fff,#e7eeee); color:#090b0b;
+  box-shadow:0 4px 14px #0006, inset 0 1px 1px #fff;
+}
+#toggle svg {width:56%; height:56%}
+#fullscreen {
+  background:linear-gradient(155deg,#ffffff21,#ffffff0a);
+  box-shadow:inset 0 1px 1px #ffffff40,inset 0 -1px 1px #ffffff16,0 3px 10px #0003;
+}
+#fullscreen svg {width:45%; height:45%}
+#fullscreen.expanded {color:var(--mint)}
+#fullscreen.expanded .enter,#fullscreen:not(.expanded) .exit {display:none}
+#toggle:enabled:active,#fullscreen:active {transform:scale(.95); background:var(--mint); color:#090b0b}
+.playing .play,#phone:not(.playing) .pause {display:none}
+.volume {flex:1; min-width:0; gap:calc(2.5 * var(--u)); font-size:max(13px,calc(4.15 * var(--u)))}
+.volume svg {width:1.46em; height:1.46em; flex:none}
+.volume:not(.muted) .mute,.volume.quiet .loud,.volume.muted .soft {display:none}
+#volume {
+  --level:0%; -webkit-appearance:none; appearance:none; margin:0; min-width:0; width:100%; flex:1;
+  border:0; border-radius:30px; height:44px; background:transparent; cursor:pointer; touch-action:pan-y;
+}
+#volume::-webkit-slider-runnable-track {
+  border-radius:40px; height:6px;
+  background:linear-gradient(to right,#fff var(--level),#ffffff36 var(--level));
+}
+#volume::-webkit-slider-thumb {
+  -webkit-appearance:none; width:18px; height:18px; border-radius:50%; margin-top:-6px;
+  background:#fff; box-shadow:0 0 0 1px #0002,0 1px 6px #0005;
+}
+#volume::-moz-range-track {border-radius:40px; height:6px; background:#ffffff36}
+#volume::-moz-range-progress {border-radius:40px; height:6px; background:#fff}
+#volume::-moz-range-thumb {width:18px; height:18px; background:#fff; border:0; border-radius:50%}
+#percent {min-width:2.8em; text-align:right; font-weight:550; letter-spacing:-.02em}
+.volume.unavailable,#toggle:disabled {opacity:.45}
+#toggle[aria-busy="true"] {background:var(--mint)}
+
+#phone:not(.playing) :is(.artwork,.song,.timeline,#source) {display:none}
+#phone:not(.playing) .details {align-items:center; justify-content:center; padding:var(--safe-top) max(var(--safe-left),var(--safe-right)) var(--safe-bottom)}
+#phone:not(.playing) header {flex-direction:column-reverse; gap:calc(3.5 * var(--u))}
+#phone:not(.playing) #clock {
+  font-size:min(24vw,43vh); font-size:min(24vw,43dvh); font-weight:570; margin:0; line-height:1.04;
+}
+#phone:not(.playing) #date {font-size:calc(6.4 * var(--u)); color:var(--mint)}
+#phone:not(.playing,.immersive) .controls {width:min(57vw,calc(110 * var(--u))); margin-top:calc(3.8 * var(--u))}
+
+/* In a Home Screen web app the browser chrome is already gone. */
+.immersive #toggle,.immersive .volume {display:none}
+.immersive .controls {padding:0}
+.immersive.playing .transport {display:flex; align-items:center; gap:calc(5 * var(--u))}
+.immersive .timeline {flex:1}
+.immersive:not(.playing) .controls {
+  position:absolute; right:max(4vw,var(--safe-right)); bottom:max(5vh,var(--safe-bottom));
+}
+#phone.immersive:not(.playing) #clock {font-size:min(29vw,50vh); font-size:min(29vw,50dvh)}
+
+#screenHelp:not([open]) {display:none}
+#screenHelp {
+  position:fixed; inset:0; margin:auto; height:max-content;
+  width:min(465px,calc(100vw - var(--safe-left) - var(--safe-right) - 36px));
+  max-height:calc(100vh - var(--safe-top) - var(--safe-bottom) - 24px);
+  max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+  padding:22px 26px; border:0; border-radius:28px; color:inherit;
+  font-size:15px; line-height:1.42; letter-spacing:-.025em; word-break:keep-all;
+}
+#screenHelp::backdrop {background:#000b}
+#screenTitle {font-size:21px; letter-spacing:-.04em}
+#screenReason {margin-top:4px; color:#bfc4cc}
+#screenHelp ol {margin:17px 0; padding-left:1.3em}
+#screenHelp li+li {margin-top:.45em}
+#screenHelp li::marker {color:var(--mint); font-weight:650}
+#closeHelp {width:100%; min-height:44px; padding:10px; border-radius:28px; font-size:16px}
+@media(max-height:300px) {
+  #screenHelp {padding:14px 22px; font-size:14px}
+  #screenHelp ol {margin:10px 0}
+  #screenHelp li+li {margin-top:.24em}
+}
+
+#notice {
+  z-index:1; position:fixed; left:50%; top:max(10px,var(--safe-top)); transform:translateX(-50%);
+  width:max-content; max-width:75vw; text-align:center; font-weight:550; font-size:15px; padding:12px 24px;
+  word-break:keep-all; line-height:1.4; box-shadow:inset 0 1px 1px #fff5,0 6px 18px #0009;
+}
+.rotate {display:none}
+@media(orientation:portrait) {
+  .player {display:none}
+  .rotate {display:flex; align-items:center; justify-content:center; flex-direction:column; height:100%; gap:22px; font-size:19px; font-weight:600}
+  .rotate svg {width:64px; height:64px; color:var(--mint)}
+}
+
+#pair {display:grid; justify-items:center; align-items:safe center; padding:12px max(20px,var(--safe-right)) max(12px,var(--safe-bottom)) max(20px,var(--safe-left)); overflow:auto}
+#form {width:min(420px,100%); padding:28px 24px 12px; text-align:center; border-radius:34px}
+.brand {justify-content:center; font-size:22px}
+#form h1 {font-size:26px; letter-spacing:-.05em; margin:22px auto 8px}
+#form p {font-size:15px; line-height:1.45; color:#bdc4cc; letter-spacing:-.025em; word-break:keep-all}
+#pin {
+  margin:20px 0 14px; background:#06080a; border:1px solid #ffffff25; border-radius:18px; width:100%; font-size:30px;
+  text-align:center; font-family:ui-monospace,monospace; padding:10px 0 10px .44em; user-select:text; -webkit-user-select:text; letter-spacing:.44em;
+}
+#form button {width:100%; border-radius:26px; padding:14px}
+#form #error {color:#ff999e; margin-top:9px; min-height:1.45em}
+@media(max-height:400px) {
+  #form {padding:18px 22px 6px}
+  #form h1 {margin-top:12px; font-size:22px}
+  #pin {margin:12px 0; padding-top:6px; padding-bottom:6px}
+}

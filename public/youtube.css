@@ -1,0 +1,127 @@
+body:not(.video) .video-only,.video .grid>.player,.video .grid>.key:not(.video-only) {display:none}
+body.video {
+  --coral:#ff959b;
+  background:
+    radial-gradient(ellipse 66% 100% at -8% 13%,#8232449c,transparent 90%),
+    radial-gradient(ellipse 56% 72% at 89% 90%,#43318682,transparent 90%),
+    radial-gradient(ellipse 55% 72% at 73% -4%,#2a3d6577,transparent),
+    linear-gradient(130deg,#211727,#101626 56%,#0e1629);
+}
+.yt-panel,.yt-options button,.yt-speeds {
+  box-shadow:inset 1px 1.5px 1px #eefaff4d,inset -1px -1px 1px #cadbff26,inset 0 0 1.1vw #ffffff08,0 .7vw 1.7vw #02061b25;
+}
+.yt-panel {
+  position:relative; isolation:isolate; grid-column:1/4; display:flex; align-items:center;
+  gap:1.86vw; padding:0 1.96vw; border-radius:var(--radius); overflow:hidden;
+  background:radial-gradient(ellipse 80% 126% at 10% 98%,#cb466523,transparent),
+      linear-gradient(110deg,#f7cee31c,#1016276b 63%,#a579e41a);
+}
+.yt-panel::before {
+  content:""; position:absolute; z-index:-1; inset:0;
+  background:url(/wave.svg) bottom right/95% 82% no-repeat; opacity:.115;
+}
+.yt-cover {
+  position:relative; flex:none; display:grid; place-items:center; aspect-ratio:16/10;
+  width:39%; border-radius:1.5vw; overflow:hidden;
+  background:radial-gradient(ellipse 85% 90% at 45% 60%,#9f2a413d,transparent),linear-gradient(144deg,#4d263b,#170e1b);
+  box-shadow:0 .6vw 1.4vw #06051046,inset 1px 1px 1px #ffc5bc2e;
+}
+.yt-cover svg {width:43%}
+.yt-cover img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.yt-data {flex:1; min-width:0; letter-spacing:-.03em}
+.yt-source {display:flex; align-items:center; gap:.41em; font-size:clamp(13px,1.36vw,32px); font-weight:700}
+.yt-source svg {width:1.39em; height:1em}
+#ytState {color:var(--coral); font-size:.87em; letter-spacing:-.025em; margin-left:.24em}
+#ytTitle {
+  margin:.38em 0 .27em; font-size:clamp(18px,min(2.2vw,4.2vh),50px); font-weight:700;
+  letter-spacing:-.043em; line-height:1.22; overflow-wrap:anywhere; word-break:keep-all;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+}
+#ytArtist {
+  color:#c1c5d9; font-size:clamp(13px,min(1.36vw,3.1vh),30px);
+  line-height:1.35; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+}
+.yt-panel.empty #ytArtist {white-space:normal; word-break:keep-all; font-size:clamp(12px,min(1.28vw,2.88vh),28px)}
+.yt-clock {
+  display:flex; flex-wrap:wrap; justify-content:space-between; margin-top:2vh;
+  font-size:clamp(11px,1.12vw,25px); font-weight:500; letter-spacing:0; font-variant-numeric:tabular-nums; color:#d1d6e5;
+}
+.yt-rail {width:100%; position:relative; height:clamp(5px,.82vh,13px); margin-bottom:.61em}
+#ytProgress {display:block; width:100%; height:100%; appearance:none; -webkit-appearance:none; background:#ffffff29; border:0; border-radius:1em; overflow:hidden}
+#ytProgress::-webkit-progress-bar {background:transparent}
+#ytProgress::-webkit-progress-value {background:#ff6478; border-radius:1em}
+#ytProgress::-moz-progress-bar {background:#ff6478; border-radius:1em}
+.yt-rail i,.yt-rail #ytRange {position:absolute; background:#8fffe9; border-radius:5px}
+.yt-rail i {width:3px; height:190%; top:-45%; transform:translateX(-50%)}
+.yt-rail #ytRange {height:100%; top:0; opacity:.65}
+#ytLinks {display:flex; gap:.7em; margin-top:1.72vh; font-size:clamp(12px,1.21vw,26px)}
+#ytLinks button {padding:.61em 1.05em; border-radius:999px; border:1px solid #ffffff29; font-weight:600; color:#e8ecf7; background:#b7c1eb0f}
+#ytLinks #ytSetup {color:#ffb1b4; background:#ff7a7a17; border-color:#ff91912c}
+.yt-tools {grid-column:4/-1; display:grid; grid-template-rows:1.28fr .88fr; gap:var(--gap); min-height:0}
+.yt-options {display:grid; grid-template-columns:.87fr 1.18fr .82fr 1.16fr; gap:calc(var(--gap) * .64)}
+.yt-options button,.yt-speeds {
+  border-radius:calc(var(--radius) * .73); background:linear-gradient(145deg,#eff4ff1f,#d2ddff07),#1519305e;
+}
+.yt-options button {
+  display:flex; align-items:center; justify-content:center; gap:1.49vh; flex-direction:column;
+  font-size:clamp(12px,1.27vw,29px); font-weight:620; letter-spacing:-.038em;
+}
+.yt-options svg {fill:none; stroke:currentColor; stroke-width:2.35; stroke-linecap:round; stroke-linejoin:round; width:2.18em; height:2.18em}
+.yt-speeds {display:grid; grid-template-columns:repeat(5,1fr); border-radius:999px; padding:clamp(5px,.7vw,14px)}
+.yt-speeds button {
+  font-weight:630; font-size:clamp(15px,1.57vw,34px); letter-spacing:-.025em; color:#d4d9ea; border-radius:999px;
+}
+.yt-options button[aria-pressed=true],.yt-speeds button[aria-pressed=true] {
+  background:linear-gradient(146deg,#ff676a60,#eb477617);
+  box-shadow:inset 1px 1.5px 1px #ffd5d777,inset -1px -1px 1px #ffbaba37,inset 0 0 1.1em #ffb4bd20,0 3px 12px #0002;
+  color:#ffbfc2;
+}
+.yt-options button:active,.yt-speeds button:active,#ytLinks button:active {transform:scale(.966); background-color:#ecf3ff22}
+.video .transport {--glow:#ecd6fe0a; color:#f4f1fb}
+.video #ytPlay {
+  background:linear-gradient(142deg,#ffaca3,#ff5a69 47%,#ed2350); color:#fff;
+  box-shadow:inset 1px 2px 1px #ffffffaa,inset 0 0 2vw #ffcedc36,0 1vw 2.9vw #eb3d6a32;
+}
+.yt-cycle {position:relative}
+#ytLoop {width:100%; height:100%; --glow:#fce1ef09; gap:2.7vh; font-weight:600}
+#ytLoop svg {width:40%; height:32%; stroke:currentColor; stroke-width:4.1; stroke-linecap:round; stroke-linejoin:round; fill:none}
+#ytLoop text {fill:currentColor; stroke:none; font-size:17px; text-anchor:middle; font-weight:700; letter-spacing:-.055em}
+#ytLoopHint {position:absolute; top:81%; color:#d0b9cd; font-size:.65em; font-weight:550; font-variant-numeric:tabular-nums; letter-spacing:0}
+#ytLoop.waiting {color:#ffb5bd; --glow:#ff7d9042}
+#ytLoop.repeating {color:#8affdf; --glow:#21daab41; box-shadow:inset 0 0 0 1px #6fffe878,inset 1px 2px 2px #e4fff52b}
+#ytLoop.repeating small {color:#a6fce3}
+#ytCancel {position:absolute; right:5%; top:5%; height:clamp(38px,3.6vw,70px); aspect-ratio:1; font-size:clamp(24px,2.3vw,44px); background:#f3d9e91f; border-radius:50%}
+#ytGuide {width:min(540px,90vw); border:1px solid #ffffff24; border-radius:28px; padding:25px; background:linear-gradient(140deg,#352434,#151f32 70%); color:#eff2fa}
+#ytGuide::backdrop {background:#070c16bf}
+#ytGuide .list-head {margin:0}
+#ytGuide h2 {font-size:23px}
+#closeGuide {background:#ffffff12; border-radius:50%; width:42px; height:42px; font-size:24px}
+#ytGuide ol {padding-left:1.5em; line-height:1.56; font-size:17px; color:#cdd2e0; word-break:keep-all}
+#ytGuide li {margin-bottom:.7em}
+#ytGuide b {color:#fff}
+#guideOK {width:100%}
+@media (min-aspect-ratio:2/1) {
+  .yt-cover {width:35%}
+  .yt-clock {margin-top:1.45vh}
+  .yt-options button {font-size:clamp(12px,1.2vw,28px)}
+  #ytLoopHint {top:83%}
+}
+@media (max-width:840px) {
+  .yt-options {gap:6px}
+  .yt-options button {font-size:11px; border-radius:16px}
+  #ytLinks button {padding:.5em .68em}
+  #ytLoopHint {font-size:11px}
+}
+@media (max-aspect-ratio:1/1) {
+  .video .grid {grid-template-rows:1.2fr 1.1fr .8fr .6fr; grid-template-columns:repeat(5,minmax(0,1fr))}
+  .yt-panel,.yt-tools {grid-column:1/-1}
+  .yt-panel {padding:0 4vw; gap:3vw}
+  .yt-cover {width:34%; border-radius:3vw}
+  .yt-tools {gap:10px}
+  .yt-options {gap:9px}
+  .yt-options button {font-size:clamp(12px,2.2vw,18px); gap:.6vh}
+  .video .key {grid-column:auto; font-size:clamp(11px,2.55vw,18px); gap:1vh}
+  #ytLoop {gap:1vh}
+  #ytLoopHint {font-size:9px; top:78%}
+  #ytCancel {height:28px; font-size:18px}
+}

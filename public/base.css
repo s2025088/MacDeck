@@ -1,0 +1,28 @@
+:root {
+  color-scheme:dark;
+  --bg:#0b0e13;
+  --panel:#191d25;
+  --ink:#f6f8fa;
+  --muted:#a1a9b6;
+  --mint:#66e8cb;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Roboto,"Malgun Gothic",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body,h1,h2,p {margin:0}
+button,input {color:inherit; font:inherit}
+button,a {touch-action:manipulation}
+button {border:0; padding:0; cursor:pointer; background:none}
+button:disabled {cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid var(--mint); outline-offset:4px}
+[hidden] {display:none!important}
+.brand {display:flex; align-items:center; gap:.48em; font-size:clamp(22px,2.25vw,44px); letter-spacing:-.045em; line-height:1; font-weight:750}
+.brand img {width:1.1em; height:1.1em}
+.dot {background:var(--mint); border-radius:100%; width:.54em; height:.54em; box-shadow:0 0 0 .23em #66e8cb11; flex:none}
+.offline .dot {background:#ff996c; box-shadow:0 0 0 .23em #ffa37910}
+.primary {background:var(--mint); color:#0a241e; font-weight:700; border-radius:14px; padding:17px}
+.primary:active {background:#4dc7ad}
+.primary:disabled {opacity:.46}

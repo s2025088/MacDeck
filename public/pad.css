@@ -1,0 +1,62 @@
+#openPages {gap:.45em; max-width:32vw; white-space:nowrap}
+#openPages span {min-width:0; overflow:hidden; text-overflow:ellipsis}
+#openPages svg {width:.69em; height:.69em; color:#d5e4f1; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; fill:none}
+#openPages.has-pages svg {color:var(--mint)}
+.grid {touch-action:pan-y}
+.grid .overridden, #extraKeys, body.extra .grid>:not(nav):not(#extraKeys) {display:none!important}
+body:not(.video) .pad-key.video-only,body:not(.music) .pad-key.music-only,
+body.video .grid>.pad-key:not(.video-only),body.music .grid>.pad-key:not(.music-only) {display:none!important}
+body.extra #extraKeys {
+  display:grid!important; grid-area:1/1/3/-1; gap:var(--gap);
+  grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr));
+}
+.grid nav button,.grid .pad-key {min-width:0}
+.grid nav button {word-break:keep-all; overflow-wrap:anywhere; overflow:hidden; padding:0 .35em; line-height:1.23}
+.grid nav button svg {flex:none}
+body .grid .pad-key {
+  --tint:#92ebde; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(10px,2.4vh,48px); overflow:hidden; isolation:isolate;
+  border-radius:var(--radius); background:linear-gradient(145deg,#e0f6ff1a,#bdd0f80a 74%),#111d3366;
+  font-size:clamp(15px,1.85vw,44px); font-weight:650; line-height:1.25; letter-spacing:-.04em;
+  box-shadow:inset 1px 1.5px 1px #eefaff50,inset -1px -1px 1px #cadbff26,inset 0 0 1.1vw #ffffff08,0 .7vw 1.7vw #02061b25;
+}
+.grid .pad-key:before {content:""; position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse 92% 78% at 45% 24%,var(--tint),transparent 85%); opacity:.17}
+.grid .pad-key:active,.grid .pad-key.pressed {transform:scale(.975)}
+.grid .pad-key.empty {opacity:.36; box-shadow:inset 0 0 0 1px #bdd8ff42}
+.grid .pad-key.empty::before {content:none}
+.grid .pad-key span {display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; max-width:92%; word-break:keep-all}
+#macKeys .ctl-tile.pad-key svg,.grid .pad-key svg {color:var(--tint); width:39%; height:34%; stroke-width:1.8; flex:none}
+#macKeys .ctl-stack .compact {flex-direction:row; gap:.6em; padding:0 .69em; font-size:clamp(13px,1.58vw,40px); border-radius:calc(var(--radius)*.77)}
+#macKeys .compact svg {width:1.52em; height:1.52em; flex:none; color:var(--tint)}
+.grid .dual {position:relative; overflow:hidden; isolation:isolate; touch-action:none}
+.hold-mark {position:absolute; color:#d7e8ffbd; bottom:6.5%; font-size:.63em; letter-spacing:.05em; font-weight:560}
+.grid .dual:not(#finish).holding::after {
+  content:""; position:absolute; inset:0; background:#77f3d727; transform-origin:left; pointer-events:none;
+  animation:keyhold var(--press-time) linear both;
+}
+@keyframes keyhold {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+#pageMenu {
+  color:var(--ink); width:min(88vw,42em); max-height:86vh; padding:1.55em; font-size:clamp(15px,1.64vw,38px);
+  background:linear-gradient(141deg,#20435a,#132234 56%,#222544); border:1px solid #d7eeff42; border-radius:1.9em;
+  box-shadow:0 20px 80px #03091290,inset 0 1px 0 #ffffff21; letter-spacing:-.035em; overscroll-behavior:contain;
+}
+#pageMenu::backdrop {background:#010713af}
+.page-heading,#pageMenu button {display:flex; align-items:center; gap:.6em}
+.page-heading {justify-content:space-between; margin-bottom:1.15em}
+#pageTitle {font-size:1.4em}
+#pageMenu button {border-radius:1.02em; box-shadow:inset 0 0 0 1px #e2f5ff2b; background:#b0ddff10; font-weight:650; letter-spacing:-.03em}
+#pageMenu #closePages {border-radius:50%; font-size:1.7em; line-height:1; width:1.45em; height:1.45em; justify-content:center; font-weight:400}
+#pageList {display:grid; grid-template-columns:1fr 1fr; gap:.65em}
+#pageList button,#clockNow {padding:1em 1.12em; overflow-wrap:anywhere; word-break:keep-all; text-align:left}
+#pageList [aria-current] {color:#a6fff2; background:#59e4d31f; box-shadow:inset 0 0 0 1px #8bffe66e}
+#pageMenu svg {width:1.45em; height:1.45em; stroke:currentColor; fill:none; stroke-width:1.8; flex:none; stroke-linecap:round}
+#pageMenu #clockNow {margin-top:1.1em; width:100%; justify-content:center; color:#c6cbff; background:#837bdf1f}
+@media(max-aspect-ratio:1/1){
+  body.extra .grid {grid-template-rows:minmax(0,1fr) minmax(53px,11%)}
+  body.extra #extraKeys {grid-row:1; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr))}
+  body.extra .pad-key {gap:1vh}
+  .grid .wide-home {grid-column:span 3}
+  #pageMenu {width:95vw; padding:1.02em}
+  #pageList button {padding:.83em}
+  #openPages {max-width:34vw; font-size:clamp(15px,4vw,21px)}
+}

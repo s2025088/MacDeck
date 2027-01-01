@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mac Deck">
+<title>Mac Deck · 지금 재생 중</title>
+<link rel="icon" href="/mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/phone-icon.png">
+<link rel="manifest" href="/phone.webmanifest">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/phone.css">
+<script type="module" src="/phone.mjs"></script>
+</head>
+<body>
+<main id="phone" hidden>
+  <div class="rotate">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">
+      <rect x="6" y="29" width="51" height="28" rx="6"/><path d="M12 40v6M24 20C25 6 44 2 51 16m-10-2 11 4 4-11"/>
+    </svg>
+    <p>iPhone을 가로로 돌려 주세요</p>
+  </div>
+  <section class="player" aria-label="맥 미디어 플레이어">
+    <div class="artwork">
+      <div class="vinyl"></div>
+      <img id="art" alt="앨범 표지" hidden>
+    </div>
+    <div class="details">
+      <header>
+        <time id="clock"></time>
+        <div class="info">
+          <p id="date"></p>
+          <div id="source" class="glass">
+            <svg viewBox="0 0 24 24" id="spotify" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#1ed760"/>
+              <path d="M4.9 8.4q7.6-2.3 14.5 1.2m-13.6 2.2q6.2-1.8 12 1m-11.2 2.4q5.2-1.6 10 .8" stroke="black" stroke-linecap="round" stroke-width="1.9" fill="none"/>
+            </svg>
+            <svg viewBox="0 0 24 24" id="youtube" aria-hidden="true">
+              <rect width="24" height="17" y="3.5" rx="5" fill="#ff1738"/><path fill="white" d="M10 8v8l6.5-4z"/>
+            </svg>
+            <span id="app"></span>
+            <svg class="levels" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v5m5-10v14m5-17v20m5-15v11m5-9v5" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/></svg>
+          </div>
+        </div>
+      </header>
+      <div class="song">
+        <h1 id="track" dir="auto"></h1>
+        <p id="artist" dir="auto"></p>
+      </div>
+      <div class="transport">
+        <div class="timeline">
+          <progress id="progress" max="1" value="0" aria-label="재생 진행률"></progress>
+          <div class="times"><span id="elapsed"></span><span id="duration"></span></div>
+        </div>
+        <div class="controls glass">
+          <button id="toggle" type="button" aria-label="재생">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path class="play" d="M5 5q0-3.5 3.1-1.8L20 10q3.3 2 0 4L8.1 20.8Q5 22.5 5 19Z"/>
+              <path class="pause" d="M4 5q0-2 2-2h2q2 0 2 2v14q0 2-2 2H6q-2 0-2-2ZM14 5q0-2 2-2h2q2 0 2 2v14q0 2-2 2h-2q-2 0-2-2Z"/>
+            </svg>
+          </button>
+          <label class="volume">
+            <svg viewBox="0 0 26 24" aria-hidden="true">
+              <path fill="currentColor" d="M1 10q0-2 2-2h3l5-4.4q2-1.6 2 1v14.8q0 2.6-2 1L6 16H3q-2 0-2-2Z"/>
+              <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path class="loud" d="M20 4a11 11 0 0 1 0 16"/>
+                <path class="soft" d="M17 8a5.5 5.5 0 0 1 0 8"/>
+                <path class="mute" d="m17 9 6 6m0-6-6 6"/>
+              </g>
+            </svg>
+            <input id="volume" aria-label="맥 볼륨" type="range" min="0" max="100" step="1" disabled>
+            <span id="percent" aria-hidden="true"></span>
+          </label>
+          <button id="fullscreen" type="button" aria-label="전체화면" title="전체화면">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="enter" d="M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4"/>
+              <path class="exit" d="M9 3v4q0 2-2 2H3m12-6v4q0 2 2 2h4m0 6h-4q-2 0-2 2v4m-6 0v-4q0-2-2-2H3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="screenHelp" class="glass" aria-labelledby="screenTitle" aria-describedby="screenReason">
+  <h2 id="screenTitle">iPhone에서 주소창 없이 보기</h2>
+  <p id="screenReason">여기서는 전체화면을 바로 열 수 없어요.</p>
+  <ol>
+    <li>Safari에서 <strong>공유</strong>를 누르고 <strong>홈 화면에 추가</strong>를 선택하세요.</li>
+    <li><strong>웹 앱으로 열기</strong>가 보이면 켜고 <strong>추가</strong>를 누르세요.</li>
+    <li>홈 화면에서 <strong>Mac Deck</strong>을 여세요.</li>
+  </ol>
+  <button type="button" class="primary" id="closeHelp">확인</button>
+</dialog>
+<section id="pair" hidden>
+  <form id="form" class="glass">
+    <div class="brand"><img src="/mark.svg" alt="">Mac Deck</div>
+    <h1>맥북에 연결하기</h1>
+    <p>맥 화면에 표시된 PIN 6자리를 입력해 주세요.</p>
+    <input id="pin" aria-label="연결 PIN 6자리" inputmode="numeric" type="password" autocomplete="one-time-code" enterkeyhint="go" maxlength="6" required pattern="[0-9]{6}" placeholder="······">
+    <button type="submit" class="primary">연결하기</button>
+    <p role="alert" id="error"></p>
+  </form>
+</section>
+<p id="notice" role="status" class="glass">맥에 연결하는 중…</p>
+</body>
+</html>

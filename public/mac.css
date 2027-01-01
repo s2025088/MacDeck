@@ -1,0 +1,195 @@
+body {
+  display:grid; min-height:100vh; padding:20px 4vw; place-items:center; letter-spacing:-.025em;
+  background:radial-gradient(ellipse 55% 80% at 5% 15%,#123e43 0%,transparent 96%),
+    radial-gradient(ellipse 46% 84% at 88% 77%,#252345 0%,transparent 100%),#0a111b;
+}
+main {width:min(875px,100%)}
+header,.address,.pin-row,.status,.home,.connect {display:flex; align-items:center}
+header {position:relative; justify-content:space-between; padding:0 4px; margin:0 0 24px}
+.brand {font-size:29px}
+.status {
+  position:absolute; left:50%; transform:translateX(-50%); padding:12px 23px; gap:11px;
+  background:#050709; border-radius:40px; font-size:14px; font-weight:550;
+  box-shadow:0 6px 16px #03050b55,inset 0 1px 1px #ffffff25,0 0 0 1px #ffffff0d;
+}
+a {color:inherit; text-decoration:none}
+a:hover {text-decoration:underline}
+.home {color:#cdf7f1; font-size:16px; font-weight:600; gap:6px}
+.mac-links {display:flex; align-items:center; gap:clamp(10px,1.7vw,22px)}
+.mac-links a:first-child {color:#90f0dc}
+@media(max-width:430px) {.mac-links a {font-size:14px}.mac-links svg {display:none}}
+.home svg {width:18px; height:18px; stroke:currentColor; stroke-width:2.3; stroke-linecap:round; fill:none}
+.glass {
+  background:linear-gradient(145deg,#ffffff16,#ffffff06 48%,#ffffff0c),#1323327a;
+  box-shadow:inset 0 0 0 1px #d5faff21,inset 0 2px 1px -1px #eaffff42,0 12px 36px #0002; border-radius:32px;
+}
+.connect {padding:clamp(24px,4.6vh,46px); gap:clamp(28px,4.5vw,62px)}
+.qr {
+  width:38%; max-width:295px; aspect-ratio:1; display:grid; place-items:center; border-radius:24px;
+  background:#fff; overflow:hidden; box-shadow:0 8px 24px #0003; color:#223344; font-weight:650;
+}
+.qr img {width:100%; display:block}
+.qr p {text-align:center; padding:0 18px; word-break:keep-all; line-height:1.6}
+.steps {flex:1; min-width:0}
+.steps h2 {font-size:clamp(26px,3.5vw,35px); letter-spacing:-.048em; margin-bottom:10px}
+.steps p,.access p {color:#c3d1dc; line-height:1.6; font-size:16px; word-break:keep-all}
+.address,.pin-row {gap:13px; flex-wrap:wrap}
+.address {margin:13px 0 26px}
+#url {font-size:clamp(16px,1.9vw,21px); font-weight:600; letter-spacing:-.015em; color:#95eed9}
+#copy,#reset {background:#ffffff0d; border:1px solid #ffffff17; border-radius:22px; padding:6px 12px; font-size:13px; font-weight:550; color:#d1dae6}
+.pin-title {font-size:14px; color:#c3d1dc; margin-bottom:3px}
+.pin-row {gap:22px}
+#pin {font-size:clamp(30px,4.6vw,48px); line-height:1.18; font-variant-numeric:tabular-nums; letter-spacing:.075em; font-weight:650}
+.access {display:grid; grid-template-columns:1fr auto; align-items:center; margin:16px 0; gap:14px 20px; padding:20px 30px}
+.access h2 {font-size:20px; margin-bottom:6px; letter-spacing:-.035em}
+.access p {font-size:14px}
+.access p b {color:white}
+.access .automation {grid-column:1/-1; padding-top:12px; border-top:1px solid #ffffff17; font-size:13px; color:#acbfce}
+#grant,#grantCapture {font-size:15px; border-radius:30px; padding:13px 19px}
+#grantCapture {font-size:14px; background:#ffffff0c; border:1px solid #ffffff20; padding:10px 15px; font-weight:600; color:#c4e9ed}
+#grantCapture:hover:enabled {background:#ffffff1a}
+#grant:disabled,#grantCapture:disabled {background:#244842; opacity:1; color:#85efd2}
+footer {font-size:13px; color:#a8b7c6; text-align:center; line-height:1.6; word-break:keep-all}
+footer a {font-variant-numeric:tabular-nums; font-weight:600; color:#ccdae8}
+@media(max-width:720px) {
+  .connect,.access {flex-direction:column; gap:16px; text-align:center; padding:24px}
+  .brand {font-size:22px}
+  .status {display:none}
+  .pin-row,.address {justify-content:center}
+  .qr {width:min(220px,65%)}
+  .access {grid-template-columns:1fr; align-items:stretch}
+}
+.devices {display:inline-flex; background:#04111a71; padding:4px; border-radius:25px; margin-bottom:16px; border:1px solid #ffffff14}
+.devices button {color:#b0bcc8; font-size:16px; padding:9px 24px; font-weight:650; border-radius:30px}
+.devices button[aria-pressed=true] {background:linear-gradient(160deg,#6dc2ba70,#226a6260); box-shadow:inset 1px 1px 1px #b6faed55; color:#abffef}
+.manage {display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:19px}
+.manage button,.dialog-head,#saved div {display:flex; align-items:center}
+.manage button {gap:12px; padding:16px 26px; border-radius:24px; font-size:17px; font-weight:650; letter-spacing:-.02em}
+.manage button:hover,.close:hover,#copy:hover,#reset:hover {background-color:#2c475976}
+.manage svg {width:24px; height:24px; stroke:var(--mint); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.arrow {margin-left:auto; color:#bccad7; font-size:25px; line-height:1}
+#count,#enabled {color:#88e3cf; font-size:14px}
+dialog {
+  width:min(520px,90vw); color:white; padding:26px 30px; border:1px solid #ffffff20; border-radius:28px;
+  background:linear-gradient(145deg,#18343c,#161b2a 82%); box-shadow:0 14px 46px #0006;
+}
+dialog::backdrop {background:#040914c9}
+.dialog-head,#saved div {justify-content:space-between; gap:16px}
+.dialog-head h2 {font-size:24px; letter-spacing:-.04em}
+.close {width:36px; height:36px; font-size:24px; border-radius:50%; background:#ffffff12}
+dialog p,li {color:#c4d1dc; font-size:15px; line-height:1.6; margin:12px 0; word-break:keep-all}
+ol {padding-left:20px}
+li b {color:#fff}
+dialog .primary {padding:13px; width:100%; border-radius:24px; font-size:16px; margin-top:15px}
+dialog label,dialog summary {font-size:15px; display:block; margin-top:16px; font-weight:600}
+dialog summary {cursor:pointer; display:list-item; color:#b1c5d9}
+dialog input {width:100%; padding:12px; margin-top:6px; background:#071219a6; border:1px solid #ffffff21; border-radius:12px; font-weight:400; font-size:16px}
+.note {color:#87edda; font-size:14px}
+#saved div {padding:10px 0; font-size:16px; overflow-wrap:anywhere; border-top:1px solid #ffffff15}
+#saved button {background:#ffffff0c; padding:6px 13px; font-size:14px; border-radius:24px; color:#ffadaf; flex:none}
+@media(max-width:720px) {
+  .manage {grid-template-columns:1fr}
+  .devices button {padding:9px 18px}
+  .manage button {font-size:16px}
+}
+
+/* Keep the dialog actions visible while long lists scroll independently. */
+body:has(dialog[open]) {overflow:hidden}
+dialog {max-height:92vh; max-height:92dvh; overflow:auto; overscroll-behavior:contain}
+main {min-width:0}
+.manage span:not(.arrow) {font-size:14px; color:#88e3cf}
+#favorites {
+  width:min(730px,94vw); height:min(640px,92vh); height:min(640px,92dvh);
+  padding:24px 26px 20px;
+}
+#favorites[open] {display:flex; flex-direction:column}
+#favorites .dialog-head {margin-bottom:16px}
+#favClose {flex:none; width:36px; height:36px; font-size:24px; border-radius:50%; background:#ffffff12}
+#favClose:hover {background:#ffffff24}
+#favorites .devices {align-self:flex-start; margin:0}
+#favorites .devices span {font-size:.86em; font-variant-numeric:tabular-nums; margin-left:4px}
+#favLoading {flex:1; display:grid; place-items:center; color:#b9cbd6}
+#favorites section {display:flex; flex:1; min-height:120px; flex-direction:column}
+#favorites section>p {font-size:14px; margin:14px 0; color:#c3d4df}
+#favorites section strong {color:#ffe4ae; font-weight:550}
+.app-columns {display:grid; flex:1; min-height:0; gap:16px; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.app-catalog,.app-selection {display:flex; flex-direction:column; min-height:0; gap:8px}
+#appSearch,.app-selection h3 {height:40px; margin:0; font-size:15px}
+#appSearch {flex:none; padding:8px 12px; appearance:none}
+.app-selection h3 {display:flex; align-items:center; padding-left:4px; font-weight:650}
+#availableApps,#selectedApps,#phraseRows {
+  flex:1; overflow-y:auto; min-height:0; padding:5px; border:1px solid #ffffff13;
+  border-radius:16px; background:#03081238; overscroll-behavior:contain; scrollbar-width:thin;
+}
+#availableApps label,#selectedApps button {
+  display:flex; align-items:center; gap:10px; width:100%; min-height:39px; padding:8px 10px;
+  margin:0; border-radius:11px; cursor:pointer; font-size:15px; font-weight:500; text-align:left;
+}
+#availableApps input {width:17px; height:17px; padding:0; margin:0; flex:none; accent-color:var(--mint); cursor:pointer}
+#availableApps label:has(:checked) {color:#a3ffea; background:#75e6ce14}
+#availableApps label:has(:disabled) {opacity:.48; cursor:default}
+#availableApps small {color:#89ead3; white-space:nowrap; font-size:12px; margin-left:auto}
+#availableApps span,#selectedApps span {min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#selectedApps button {justify-content:space-between; color:#c2cbd9; font-size:19px; line-height:1}
+#selectedApps span {font-size:15px; line-height:1.35; color:white}
+#availableApps label:hover,#selectedApps button:hover {background-color:#c4dfff15}
+.fav-empty {text-align:center; font-size:14px; padding:24px 10px; margin:0; color:#a8bdcb}
+.phrase-head,.phrase-row,.fav-actions {display:flex; align-items:center; gap:12px; justify-content:space-between}
+.phrase-head {margin:0 0 12px; color:#b9cbd6; font-size:14px; word-break:keep-all}
+.phrase-head button,.phrase-row button {font-size:14px; font-weight:600; flex:none; background:#ffffff0e; border-radius:20px; padding:8px 13px}
+#addPhrase {color:#9ff9df; background:#52eacd1c}
+#addPhrase:hover:enabled {background:#52eacd32}
+#addPhrase:disabled {opacity:.52}
+.phrase-row {padding:6px; gap:8px}
+.phrase-row input {margin:0; flex:1; min-width:0; font-size:15px; padding:11px}
+.phrase-row input:first-child {flex:0 0 26%}
+.phrase-row button {color:#ffaead}
+.phrase-row button:hover {background:#ffffff23}
+.fav-actions {padding-top:16px}
+#favStatus {color:#9ff9df; font-size:14px; line-height:1.45; word-break:keep-all}
+#favStatus.error {color:#ffb7b1}
+#favSave {width:auto; flex:none; margin:0; padding:12px 28px}
+@media(max-width:610px) {
+  #favorites {padding:18px}
+  .app-columns {grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(140px,2fr) minmax(78px,1fr); gap:8px}
+  .app-selection h3 {height:auto; font-size:14px}
+  #appsPanel {min-height:320px!important}
+  .phrase-row {display:grid; grid-template-columns:minmax(0,1fr) auto}
+  .phrase-row input:last-of-type {grid-column:1/-1; grid-row:2}
+  .phrase-row button {grid-column:2; grid-row:1}
+  #favSave {padding:12px 18px}
+  .devices button {padding:9px 14px}
+}
+@media(max-height:880px) and (min-width:721px) {
+  body {padding-block:17px}
+  header {margin-bottom:16px}
+  .connect {padding:clamp(16px,2.5vh,24px) 34px}
+  .connect .devices {margin-bottom:10px}
+  .address {margin:8px 0 12px}
+  .manage {gap:10px 14px; margin-bottom:12px}
+  .manage button {padding:12px 22px}
+  .qr {width:min(36%,32vh)}
+  .access {padding:16px 28px; gap:10px 18px; margin:12px 0}
+  .access h2 {margin-bottom:3px}
+  .access .automation {padding-top:8px}
+  .steps p,.access p {line-height:1.5}
+}
+@media(max-height:680px) and (min-width:721px) {
+  .connect {padding:12px 28px}
+  .qr {width:min(36%,210px)}
+  .steps p {font-size:15px; line-height:1.4}
+  .connect .devices button {padding:7px 22px; font-size:15px}
+  #pin {font-size:42px}
+  .access {padding:12px 26px}
+  .access p {font-size:13px}
+  .access h2 {font-size:18px}
+  .manage button {padding:9px 22px; font-size:16px}
+}
+@media(max-height:540px) {
+  #favorites {height:96vh; max-height:96vh; padding:12px 20px}
+  #favorites .dialog-head {margin-bottom:8px}
+  #favorites .dialog-head h2 {font-size:21px}
+  #favorites section>p {margin:8px 0}
+  #favorites .devices button {font-size:14px; padding:6px 12px}
+  .fav-actions {padding-top:8px}
+}

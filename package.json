@@ -1,0 +1,16 @@
+{
+  "name": "mac-deck-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "bash scripts/build-helper.sh && bash scripts/build-controls.sh",
+    "build:controls": "bash scripts/build-controls.sh",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4"
+  }
+}

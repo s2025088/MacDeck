@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<title>Mac Deck · 홈</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/deck.css">
+<link rel="stylesheet" href="/spotify.css">
+<link rel="stylesheet" href="/youtube.css">
+<link rel="stylesheet" href="/controls.css">
+<link rel="stylesheet" href="/pad.css">
+<link rel="stylesheet" href="/standby.css">
+<script type="module" src="/deck.mjs"></script>
+</head>
+<body>
+<main id="deck" hidden>
+  <header>
+    <h1><button type="button" class="brand" id="openPages" aria-label="페이지 목록과 대기 시계" aria-haspopup="dialog"><img src="/mark.svg" alt=""><span>Mac Deck</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button></h1>
+    <div class="link-state" id="connection">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17V6q0-1.5 1.5-1.5h14q1.5 0 1.5 1.5v11M1.5 19.5h21"/></svg>
+      <span id="stateText">MacBook Air</span><span class="dot"></span>
+    </div>
+    <div class="clock"><span id="date"></span><time id="time"></time></div>
+  </header>
+  <section class="grid" aria-label="홈">
+    <section id="macKeys" aria-label="맥 조작">
+    <article class="soundcard" aria-label="맥 사운드">
+      <div class="volume-title">
+        <svg viewBox="0 0 32 32"><path d="M3 13q0-2 2-2h4l7-6q2-1 2 1v20q0 2-2 1l-7-6H5q-2 0-2-2z" fill="currentColor" stroke="none"/><path id="soundWaves" d="M22 11q4 5 0 10m4-14q7 9 0 18"/></svg>
+        <label for="sysVolume">맥 음량</label><output id="sysLevel" for="sysVolume">—</output>
+      </div>
+      <input id="sysVolume" type="range" min="0" max="100" value="0" disabled>
+      <div class="audio-actions">
+        <button id="sysOutput" aria-haspopup="dialog" aria-label="사운드 출력 기기 선택">
+          <svg viewBox="0 0 28 28"><path d="M3 16v-2a11 11 0 0 1 22 0v2"/><rect x="3" y="14" width="5" height="10" rx="2"/><rect x="20" y="14" width="5" height="10" rx="2"/></svg>
+          <span id="deviceName">출력 기기</span><svg viewBox="0 0 20 20"><path d="m7 5 5 5-5 5"/></svg>
+        </button>
+        <button id="sysMute" data-ctl="sys-mute" aria-pressed="false">
+          <svg viewBox="0 0 28 28"><path d="M2 10h5l6-5v18l-6-5H2z" fill="currentColor" stroke="none"/><path d="m18 10 8 8m0-8-8 8"/></svg><span>음소거</span>
+        </button>
+      </div>
+    </article>
+    <button class="ctl-tile" id="sysApps" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64" fill="currentColor" stroke="none">
+        <rect x="6" y="6" width="23" height="23" rx="6.5" fill="#86dcff"/><rect x="35" y="6" width="23" height="23" rx="6.5" fill="#928aff"/>
+        <rect x="6" y="35" width="23" height="23" rx="6.5" fill="#5c99ff"/><rect x="35" y="35" width="23" height="23" rx="6.5" fill="#78f1d8"/>
+      </svg>
+      <span>앱 관리</span>
+    </button>
+    <button class="ctl-tile" id="sysText" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64">
+        <path fill="currentColor" stroke="none" d="M6 21C6 11 13 7 21 7h22q15 0 15 15v13q0 15-15 15H30L16 59q-3 2-3-2l1-9Q6 45 6 35z"/>
+        <path d="M19 23h26M19 33h18" stroke="#16454d" stroke-width="4.5"/>
+      </svg><span>자주 쓰는 문구</span>
+    </button>
+    <div class="ctl-stack arrange">
+      <button data-ctl="sys-left"><svg viewBox="0 0 36 32"><rect x="2.5" y="4" width="31" height="24" rx="4"/><path d="M18 4v24"/><path fill="currentColor" stroke="none" d="M7 8h7v16H7z"/></svg>창 왼쪽</button>
+      <button data-ctl="sys-right"><svg viewBox="0 0 36 32"><rect x="2.5" y="4" width="31" height="24" rx="4"/><path d="M18 4v24"/><path fill="currentColor" stroke="none" d="M22 8h7v16h-7z"/></svg>창 오른쪽</button>
+    </div>
+    <button class="ctl-tile" id="sysShot" data-ctl="sys-screenshot">
+      <svg viewBox="0 0 64 64"><path d="M5 21V11q0-6 6-6h10m22 0h10q6 0 6 6v10M5 43v10q0 6 6 6h10m22 0h10q6 0 6-6V43"/>
+        <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M14 29q0-5 5-5h4l4-5h10l4 5h4q5 0 5 5v13q0 5-5 5H19q-5 0-5-5zM24 34.5a8 8 0 1 0 16 0 8 8 0 0 0-16 0"/><circle cx="32" cy="34.5" r="4.8" stroke="none" fill="currentColor"/>
+      </svg><span>스크린샷</span>
+    </button>
+    <button class="ctl-tile" id="sysRecord" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke-width="5"/><circle cx="32" cy="32" r="17" fill="currentColor" stroke="none"/><rect x="20" y="20" width="24" height="24" rx="5" fill="currentColor" stroke="none"/></svg>
+      <span>화면 녹화</span>
+    </button>
+    <button class="ctl-tile" id="sysFocus" data-ctl="sys-focus">
+      <svg viewBox="0 0 64 64"><path fill="currentColor" stroke="none" d="M31 6a26 26 0 1 0 27 34A23 23 0 0 1 31 6zM45 6q1.5 9 10 10-8.5 1.5-10 10-1.5-8.5-10-10 8.5-1 10-10zm11 17q.6 5 6 6-5.4 1-6 6-1-5-6-6 5-1 6-6z"/></svg><span>방해금지</span>
+    </button>
+    <button class="ctl-tile" id="sysDark" data-ctl="sys-dark" aria-pressed="false">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25.5" stroke-width="5"/><path d="M32 6a26 26 0 0 0 0 52z" stroke="none" fill="currentColor"/></svg><span>다크 모드</span>
+    </button>
+    <div class="ctl-stack power">
+      <button id="sysLock" aria-haspopup="dialog"><svg viewBox="0 0 32 32"><path d="M9 14V9a7 7 0 1 1 14 0v5"/><rect x="5" y="13" width="22" height="16" rx="4" stroke="none" fill="currentColor"/><path d="M16 20v3" stroke="#3a3257"/></svg>화면 잠금</button>
+      <button id="sysSleep" aria-haspopup="dialog"><svg viewBox="0 0 32 32"><path d="M2 22h28M3 16V8q0-2 2-2h22q2 0 2 2v8M2 27v-8q0-3 4-3h20q4 0 4 3v8M7 16v-4h7v4m4 0v-4h7v4"/></svg>잠자기</button>
+    </div>
+    </section>
+    <article class="video-only yt-panel" aria-label="Safari 유튜브 재생 정보">
+      <div class="yt-cover">
+        <svg viewBox="0 0 112 80" aria-hidden="true">
+          <rect x="2" y="2" width="108" height="76" rx="20" fill="#ff2145"/>
+          <path fill="#fff" d="M45 23v34l30-17z"/>
+        </svg>
+        <img id="ytImage" alt="영상 썸네일" hidden>
+      </div>
+      <div class="yt-data">
+        <div class="yt-source">
+          <svg viewBox="0 0 30 22" aria-hidden="true"><rect x="0" y="1" width="30" height="20" rx="6" fill="#ff2548"/><path d="m12 6 8.5 5-8.5 5z" fill="#fff"/></svg>
+          YouTube <span id="ytState"></span>
+        </div>
+        <h2 id="ytTitle">유튜브</h2>
+        <p id="ytArtist"></p>
+        <div class="yt-clock" id="ytClock" hidden>
+          <div class="yt-rail"><progress id="ytProgress" max="1" value="0" aria-label="영상 진행률"></progress>
+            <span id="ytRange" hidden></span><i id="ytA" hidden></i><i id="ytB" hidden></i>
+          </div>
+          <span id="ytElapsed">0:00</span><span id="ytLength">0:00</span>
+        </div>
+        <div id="ytLinks">
+          <button id="ytSetup">연결 방법</button>
+          <button data-action="youtube" id="ytOpen">유튜브 열기 ↗</button>
+        </div>
+      </div>
+    </article>
+    <section class="video-only yt-tools" aria-label="유튜브 메뉴와 속도">
+      <div class="yt-options">
+        <button data-action="yt-subs">
+          <svg viewBox="0 0 32 32"><path d="M11 3h10M7 7h18"/><rect x="3" y="11" width="26" height="17" rx="4"/><path d="m13.4 15 7 4.5-7 4.5z" fill="currentColor" stroke="none"/></svg>
+          구독
+        </button>
+        <button data-action="yt-later" aria-label="나중에 볼 영상 열기">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v8l5 3"/></svg>
+          나중에 보기
+        </button>
+        <button data-video="yt-caption" id="ytCaptions" aria-pressed="false">
+          <svg viewBox="0 0 32 32"><rect x="2.5" y="5.5" width="27" height="21" rx="4.5"/><path d="M14 13a4 4 0 1 0 0 6m10-6a4 4 0 1 0 0 6"/></svg>
+          자막
+        </button>
+        <button data-video="yt-fullscreen" id="ytScreen" aria-pressed="false">
+          <svg viewBox="0 0 32 32"><path id="ytCorners" d="M12 5H4v7M20 5h8v7M12 27H4v-7m16 7h8v-7"/><path d="M13 11v10l8-5z" fill="currentColor" stroke="none"/></svg>
+          <span>맥 전체화면</span>
+        </button>
+      </div>
+      <div class="yt-speeds" role="group" aria-label="재생 속도">
+        <button data-video="yt-speed" data-rate="0.5">0.5×</button>
+        <button data-video="yt-speed" data-rate="0.75">0.75×</button>
+        <button data-video="yt-speed" data-rate="1">1×</button>
+        <button data-video="yt-speed" data-rate="1.5">1.5×</button>
+        <button data-video="yt-speed" data-rate="2">2×</button>
+      </div>
+    </section>
+    <div class="video-only yt-cycle">
+      <button class="key" data-video="yt-loop-a" id="ytLoop">
+        <svg class="app" viewBox="0 0 64 64"><path d="M9 26v-3q0-9 9-9h35m-7-7 7 7-7 7m9 17v3q0 9-9 9H11m7-7-7 7 7 7"/><text x="32" y="39">A–B</text></svg>
+        <span id="ytLoopLabel">구간 반복</span>
+        <small id="ytLoopHint">A 지점 설정</small>
+      </button>
+      <button id="ytCancel" data-video="yt-loop-off" aria-label="시작 지점 취소" hidden>×</button>
+    </div>
+    <button class="video-only key transport seek" data-video="yt-back">
+      <svg viewBox="0 0 64 64" class="app"><path d="M15 16a23 23 0 1 1-5 26M15 5v12h12"/><text x="50%" y="68%">10</text></svg>
+      10초 뒤로
+    </button>
+    <button class="video-only key transport toggle" data-video="yt-toggle" id="ytPlay">
+      <svg viewBox="0 0 64 64" class="app">
+        <path class="start" d="M16 13q0-8 7-4l32 19q6 4 0 8L23 55q-7 4-7-4Z"/>
+        <path class="pause" d="M13 14q0-4 4-4h6q4 0 4 4v36q0 4-4 4h-6q-4 0-4-4zM37 14q0-4 4-4h6q4 0 4 4v36q0 4-4 4h-6q-4 0-4-4z"/>
+      </svg>
+      <span>재생</span>
+    </button>
+    <button class="video-only key transport seek" data-video="yt-forward">
+      <svg viewBox="0 0 64 64" class="app"><path transform="translate(64 0) scale(-1 1)" d="M15 16a23 23 0 1 1-5 26M15 5v12h12"/><text x="50%" y="68%">10</text></svg>
+      10초 앞으로
+    </button>
+    <button class="video-only key transport" data-video="yt-next">
+      <svg viewBox="0 0 64 64" class="app"><path transform="translate(64 0) scale(-1 1)" d="M12 16a4 4 0 0 1 8 0v13L46 12q7-4 7 4v32q0 8-7 4L20 35v13a4 4 0 0 1-8 0Z"/></svg>
+      다음 영상
+    </button>
+    <article class="player" aria-label="Spotify 재생 정보">
+      <div class="cover">
+        <div class="vinyl" aria-hidden="true"><div class="label"></div></div>
+        <img id="art" alt="앨범 표지" hidden>
+      </div>
+      <div class="metadata">
+        <p class="source">
+          <svg viewBox="0 0 24 24" class="levels" aria-hidden="true"><path d="M3 10v5m6-11v16m6-13v11m6-8v4"/></svg>
+          <span id="source">Spotify</span>
+        </p>
+        <h2 id="track">재생 중인 곡이 없어요</h2>
+        <p id="artist">Spotify에서 음악을 재생해 보세요</p>
+        <div class="music-only timeline" id="timeline">
+          <progress id="progress" value="0" max="1" aria-label="곡 진행률"></progress>
+          <span id="elapsed">0:00</span><span id="duration">0:00</span>
+        </div>
+        <button class="music-only" id="launchSpotify" data-action="spotify" hidden>맥에서 Spotify 열기 ↗</button>
+      </div>
+    </article>
+    <section class="music-only modes" aria-label="재생 옵션과 스포티파이 음량">
+      <div class="mode-buttons">
+        <button data-sp="sp-shuffle" aria-pressed="false" id="shuffle">
+          <svg viewBox="0 0 32 32"><path d="M3 8h2c9 0 11 16 20 16h4m-4-4 4 4-4 4M3 24h2c3 0 5-1.8 7-4.3m7-7.8C21 9.5 22 8 25 8h4m-4-4 4 4-4 4"/></svg>
+          셔플
+        </button>
+        <button data-sp="sp-repeat" aria-pressed="false" id="repeat">
+          <svg viewBox="0 0 32 32"><path d="M4 16v-3a5 5 0 0 1 5-5h18m-4-4 4 4-4 4m5 4v3a5 5 0 0 1-5 5H5m4 4-4-4 4-4"/></svg>
+          반복
+        </button>
+        <button id="lists" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32"><path d="M3 7h24M3 15h12M3 23h10"/><path d="M20 14.6V28l10-6.7z" fill="currentColor" stroke="none"/></svg>
+          플레이리스트
+        </button>
+      </div>
+      <div class="sound">
+        <label for="volume"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" stroke="none"/><path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>Spotify 음량</label>
+        <output for="volume" id="level">—</output>
+        <input id="volume" type="range" min="0" max="100" step="1" value="0" disabled>
+      </div>
+    </section>
+    <button class="music-only key transport" data-sp="sp-prev">
+      <svg viewBox="0 0 64 64" class="app"><path d="M12 16a4 4 0 0 1 8 0v13L46 12q7-4 7 4v32q0 8-7 4L20 35v13a4 4 0 0 1-8 0Z"/></svg>
+      이전 곡
+    </button>
+    <button class="music-only key transport seek" data-sp="sp-back">
+      <svg viewBox="0 0 64 64" class="app"><path d="M15 16a23 23 0 1 1-5 26M15 5v12h12"/><text x="50%" y="68%">15</text></svg>
+      15초 뒤로
+    </button>
+    <button class="music-only key transport toggle" data-sp="sp-toggle" id="play">
+      <svg viewBox="0 0 64 64" class="app">
+        <path class="start" d="M16 13q0-8 7-4l32 19q6 4 0 8L23 55q-7 4-7-4Z"/>
+        <path class="pause" d="M13 14q0-4 4-4h6q4 0 4 4v36q0 4-4 4h-6q-4 0-4-4zM37 14q0-4 4-4h6q4 0 4 4v36q0 4-4 4h-6q-4 0-4-4z"/>
+      </svg>
+      <span>재생</span>
+    </button>
+    <button class="music-only key transport seek" data-sp="sp-forward">
+      <svg viewBox="0 0 64 64" class="app"><path transform="translate(64 0) scale(-1 1)" d="M15 16a23 23 0 1 1-5 26M15 5v12h12"/><text x="50%" y="68%">15</text></svg>
+      15초 앞으로
+    </button>
+    <button class="music-only key transport" data-sp="sp-next">
+      <svg viewBox="0 0 64 64" class="app"><path transform="translate(64 0) scale(-1 1)" d="M12 16a4 4 0 0 1 8 0v13L46 12q7-4 7 4v32q0 8-7 4L20 35v13a4 4 0 0 1-8 0Z"/></svg>
+      다음 곡
+    </button>
+    <button class="key school" data-action="school" aria-label="Safari에서 창천중학교 열기">
+      <svg class="app" viewBox="0 0 112 112" aria-hidden="true">
+        <defs>
+          <linearGradient id="walls" x2="0" y2="1"><stop stop-color="#fff6cf"/><stop offset="1" stop-color="#f3bb6e"/></linearGradient>
+          <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#ffac5c"/><stop offset="1" stop-color="#f36c38"/></linearGradient>
+          <linearGradient id="doors" x2="0" y2="1"><stop stop-color="#527394"/><stop offset="1" stop-color="#263d60"/></linearGradient>
+          <path id="window" fill="url(#doors)" d="M0 1Q0 0 2 0H7Q9 0 9 2V11H0Z"/>
+        </defs>
+        <path d="M56 31V6" stroke="#ede9d7" stroke-width="4" stroke-linecap="round"/>
+        <path fill="#fb6c4c" d="M58 6C66 2 72 12 82 6v14c-10 6-16-4-24 0z"/>
+        <rect x="6" y="55" width="100" height="45" rx="4" fill="url(#walls)"/>
+        <path d="M10 44h92q3 0 4 4l5 12H1l5-12q1-4 4-4" fill="url(#roof)"/>
+        <g fill="#b35131"><rect x="1" y="57" width="110" height="5" rx="2.5"/></g>
+        <use href="#window" x="13" y="67"/><use href="#window" x="26" y="67"/>
+        <use href="#window" x="13" y="83"/><use href="#window" x="26" y="83"/>
+        <use href="#window" x="77" y="67"/><use href="#window" x="90" y="67"/>
+        <use href="#window" x="77" y="83"/><use href="#window" x="90" y="83"/>
+        <path d="M32 100V46l24-17 24 17v54" fill="#b36033" opacity=".35"/>
+        <path d="M36 100V45l20-14 20 14v55" fill="#fff1c6"/>
+        <path d="m30 48 26-20 26 20" stroke="#b54b2f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="m30 45 26-20 26 20" stroke="url(#roof)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="56" cy="54" r="11" fill="#fff" stroke="#5c6d79" stroke-width="3"/>
+        <path d="M56 48v6l5 2" stroke="#435363" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+        <path d="M45 100V83a11 11 0 0122 0v17" fill="url(#doors)"/>
+        <path d="M56 75v25" stroke="#d59b63" stroke-width="2"/>
+        <rect x="2" y="98" width="108" height="6" rx="3" fill="#d19254"/>
+        <rect x="36" y="98" width="40" height="6" rx="2" fill="#f9ddac"/>
+      </svg>
+      <span>창천중학교</span>
+    </button>
+    <button class="key safari" data-action="safari">
+      <svg class="app" viewBox="0 0 112 112" aria-hidden="true">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2=".28" y2="1"><stop stop-color="#4de5fa"/><stop offset=".5" stop-color="#1193fc"/><stop offset="1" stop-color="#0754dc"/></linearGradient>
+          <linearGradient id="ring" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd4df"/></linearGradient>
+        </defs>
+        <circle cx="56" cy="56" r="53" fill="url(#ring)"/>
+        <circle cx="56" cy="56" r="48.4" fill="url(#sea)"/>
+        <g stroke="#fff" fill="none">
+          <circle cx="56" cy="56" r="40" stroke-width="8" pathLength="32" stroke-dasharray=".14 .86"/>
+          <circle cx="56" cy="56" r="42" stroke-width="4" pathLength="32" stroke-dasharray=".10 .90" stroke-dashoffset=".45" opacity=".9"/>
+        </g>
+        <path fill="#0d2d6b" opacity=".45" d="m91 23-28 43-42 27 28-43z"/>
+        <path fill="#ff493a" d="m91 21-27 43-16-16z"/>
+        <path fill="#c82b29" d="M91 21 64 64l-8-8z"/>
+        <path fill="#fff" d="m21 91 27-43 16 16z"/>
+        <path fill="#dce1e6" d="M21 91 56 56l8 8z"/>
+      </svg>
+      <span>사파리</span>
+    </button>
+    <button class="key youtube" data-action="youtube">
+      <svg class="app" viewBox="0 0 112 112" aria-hidden="true">
+        <defs><linearGradient id="yt" x2="0" y2="1"><stop stop-color="#ff3239"/><stop offset="1" stop-color="#f20717"/></linearGradient></defs>
+        <path fill="url(#yt)" d="M110 56c0 0 0 18-2.3 27a13.6 13.6 0 0 1-9.6 9.5C89.7 95 56 95 56 95s-33.7 0-42.1-2.5A13.6 13.6 0 0 1 4.3 83C2 74 2 56 2 56s0-18 2.3-27a13.6 13.6 0 0 1 9.6-9.5C22.3 17 56 17 56 17s33.7 0 42.1 2.5a13.6 13.6 0 0 1 9.6 9.5C110 38 110 56 110 56"/>
+        <path fill="white" d="M46 39v34l29-17z"/>
+      </svg>
+      <span>유튜브</span>
+    </button>
+    <button class="key spotify" data-action="spotify">
+      <svg class="app" viewBox="0 0 112 112" aria-hidden="true">
+        <circle cx="56" cy="56" r="52.5" fill="#1ed760"/>
+        <g stroke="#06140c" fill="none" stroke-linecap="round">
+          <path d="M25 40c20-6 45-5 64 6" stroke-width="9.2"/>
+          <path d="M29 56c17-5 37-4 54 5.5" stroke-width="8"/>
+          <path d="M33 71c16-4 31-3.5 45 4.5" stroke-width="7"/>
+        </g>
+      </svg>
+      <span>스포티파이</span>
+    </button>
+    <button class="key finish" id="finish" aria-describedby="tip">
+      <svg class="app" viewBox="0 0 112 112" aria-hidden="true">
+        <path d="M33 23a40 40 0 1 0 46 0M56 12v40" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+      <span>끝내기</span>
+      <small id="tip">1초 꾹 누르기</small>
+    </button>
+    <div id="extraKeys"></div>
+    <nav aria-label="페이지">
+      <button id="home" aria-current="page">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 10.7q0-1.2 1-2l7.2-6a2.8 2.8 0 0 1 3.6 0l7.2 6q1 .8 1 2V19a3 3 0 0 1-3 3h-4.3v-7.3H9.3V22H5a3 3 0 0 1-3-3z"/></svg>홈
+      </button>
+      <button id="musicPage">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M6 9q6-2.3 12 1M7 12q5-1.6 10 1M8 15q4-1 8 1"/></svg>스포티파이
+      </button>
+      <button id="videoPage">
+        <svg viewBox="0 0 24 24"><rect x="1.5" y="4.7" width="21" height="14.6" rx="4"/><path fill="currentColor" stroke="none" d="M10 8.5v7L16 12z"/></svg>유튜브
+      </button>
+      <button id="controlsPage">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="M12 18v3m-4 0h8"/></svg>맥 조작
+      </button>
+      <button id="full">
+        <svg viewBox="0 0 24 24"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>전체화면</span>
+      </button>
+    </nav>
+  </section>
+</main>
+<dialog id="pageMenu" aria-labelledby="pageTitle">
+  <div class="page-heading"><h2 id="pageTitle">페이지</h2><button id="closePages" aria-label="닫기">×</button></div>
+  <div id="pageList"></div>
+  <button id="clockNow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v7l4 2"/></svg>대기 시계</button>
+</dialog>
+<dialog id="controlSheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head"><h2 id="sheetTitle"></h2><button aria-label="닫기" id="sheetClose">×</button></div>
+  <p id="sheetText"></p>
+  <div id="sheetRows"></div>
+</dialog>
+<section class="pair" id="pair" hidden>
+  <form id="form">
+    <div class="brand"><img src="/mark.svg" alt="">Mac Deck</div>
+    <h1>맥북에 연결하기</h1>
+    <p>맥 화면에 표시된 PIN 6자리를 입력해 주세요.</p>
+    <input id="pin" aria-label="연결 PIN 6자리" inputmode="numeric" type="password" autocomplete="one-time-code" maxlength="6" required pattern="[0-9]{6}" placeholder="······">
+    <button type="submit" class="primary">연결하기</button>
+    <div role="alert" id="error"></div>
+  </form>
+</section>
+<dialog id="library" aria-labelledby="listTitle">
+  <div class="list-head">
+    <h2 id="listTitle">플레이리스트</h2>
+    <button id="dismiss" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+  </div>
+  <div id="items"></div>
+  <p id="noLists">맥 Safari에서 <strong>127.0.0.1:4765</strong>를 열고<br>‘플레이리스트 등록’에 Spotify 링크를 넣어 주세요.</p>
+</dialog>
+<dialog id="ytGuide" aria-labelledby="guideTitle">
+  <div class="list-head">
+    <h2 id="guideTitle">맥에서 유튜브 연결하기</h2>
+    <button id="closeGuide" aria-label="닫기">×</button>
+  </div>
+  <ol>
+    <li>맥 Safari 설정 → 고급에서 <b>웹 개발자를 위한 기능 보기</b>를 켜세요.</li>
+    <li>설정 → 개발자에서 <b>Apple 이벤트에서 JavaScript 허용</b>을 켜세요.</li>
+    <li>맥에서 유튜브 영상을 열고 Safari의 <b>127.0.0.1:4765</b> 연결 화면에서 <b>Safari 유튜브 연결</b>을 누르세요.</li>
+    <li>MacDeck의 Safari 제어를 허용하면 영상 조작이 켜집니다.</li>
+  </ol>
+  <button class="primary" id="guideOK">확인</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

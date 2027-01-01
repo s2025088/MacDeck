@@ -1,0 +1,106 @@
+body:not(.music) .music-only, .music .key:not(.music-only) {display:none}
+body.music {
+  background:radial-gradient(ellipse 70% 90% at 0% 0%,#12796199,transparent 96%),
+    radial-gradient(ellipse 55% 88% at 95% 93%,#294180ae,transparent 96%),
+    linear-gradient(141deg,#0c2328,#0c1925 54%,#0d1729);
+}
+.music .player {grid-column:1/4; gap:2vw; padding:0 2vw}
+.music .player::before {opacity:.2; background-size:90% 100%}
+.music .metadata {width:auto; flex:1}
+.music .source {font-size:clamp(13px,min(1.32vw,2.6vh),32px)}
+.music #track {font-size:clamp(19px,min(2.55vw,5vh),52px); line-height:1.19; margin:.38em 0 .23em}
+.music #artist {font-size:clamp(14px,min(1.65vw,3.6vh),36px); line-height:1.22}
+.timeline {
+  display:flex; flex-wrap:wrap; justify-content:space-between; margin-top:2.45vh;
+  font-size:clamp(11px,1.2vw,26px); line-height:1.2; color:#cbdbda;
+  font-weight:500; font-variant-numeric:tabular-nums; letter-spacing:0;
+}
+#progress {
+  margin:0 0 .56em; width:100%; height:clamp(5px,.8vh,12px);
+  appearance:none; -webkit-appearance:none; border:0; background:#ecf5ff26; border-radius:20px; overflow:hidden;
+}
+#progress::-webkit-progress-bar {background:transparent}
+#progress::-webkit-progress-value {background:var(--mint); border-radius:20px}
+#progress::-moz-progress-bar {background:var(--mint); border-radius:20px}
+#launchSpotify {margin-top:1.6vh; font-weight:650; background:#6ff1c61a; color:#a1ffde; padding:.68em 1em; border-radius:30px; font-size:clamp(13px,1.24vw,26px); border:1px solid #89ffd230}
+.modes {grid-column:4/-1; display:grid; grid-template-rows:1.08fr .92fr; gap:calc(var(--gap) * .73)}
+.mode-buttons {display:grid; grid-template-columns:1fr 1fr 1.45fr; gap:calc(var(--gap) * .73)}
+.mode-buttons button,.sound {
+  border-radius:calc(var(--radius) * .72); background:linear-gradient(145deg,#dcfeff1c,#ccdeff09),#14203565;
+  box-shadow:inset 1px 1.4px 1px #e6f7ff49,inset -1px -1px 1px #cdeaff24,inset 0 0 1.15vw #ffffff06,0 .5vw 1.5vw #020a1e18;
+}
+.mode-buttons button {
+  font-size:clamp(13px,1.36vw,34px); letter-spacing:-.035em; font-weight:600;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1vh;
+}
+.mode-buttons button[aria-pressed=true] {
+  color:#8dffdd; background:linear-gradient(140deg,#1683679a,#36989233);
+  box-shadow:inset 0 0 0 2px #6efdd672,inset 0 .1vw 1vw #7fffc525;
+}
+.mode-buttons button:active,#items button:active,#dismiss:active,#launchSpotify:active {transform:scale(.97); background-color:#5f918c73}
+.modes svg,#library svg {stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:2.4; width:2.14em; height:2.14em}
+.sound {
+  padding:0 2vw; display:grid; grid-template-columns:1fr auto; align-content:center; align-items:center;
+  font-size:clamp(14px,1.38vw,34px); font-weight:600;
+}
+.sound label {display:flex; gap:.5em; align-items:center; letter-spacing:-.02em}
+.sound svg {width:1.45em; height:1.45em; stroke-width:1.9}
+#level {color:var(--mint); font-variant-numeric:tabular-nums}
+#volume {
+  grid-column:1/-1; margin:.65vh 0 -.45vh; appearance:none; -webkit-appearance:none;
+  width:100%; height:clamp(30px,5.1vh,70px); border:0; padding:0;
+  background:transparent; touch-action:pan-y; cursor:pointer; --value:0%;
+}
+#volume::-webkit-slider-runnable-track {
+  background:linear-gradient(to right,#7ff3d5 var(--value),#ffffff30 var(--value));
+  height:clamp(7px,1.2vh,16px); border-radius:40px;
+}
+#volume::-webkit-slider-thumb {
+  appearance:none; -webkit-appearance:none; width:clamp(20px,3.35vh,42px); height:clamp(20px,3.35vh,42px);
+  border-radius:50%; border:0; margin-top:clamp(-13px,-1.075vh,-6.5px); background:white;
+  box-shadow:0 2px 10px #0006;
+}
+#volume:disabled {opacity:.5; cursor:default}
+.transport {--glow:#96ffd005; color:#e1f0f2; font-weight:600; gap:2.7vh}
+.transport .app {height:33%; fill:currentColor}
+.seek .app {height:32%; margin-top:1%; fill:none; stroke:currentColor; stroke-width:4; stroke-linejoin:round; stroke-linecap:round}
+.seek text {font-size:22px; text-anchor:middle; stroke:none; fill:currentColor; font-weight:720; letter-spacing:-.035em}
+.toggle {
+  color:#062a25; background:linear-gradient(142deg,#b7ffe1 1%,#6becbe 50%,#35c4bc);
+  box-shadow:inset 1px 2px 1px #ffffffba,inset 0 0 2vw #fffffc47,0 1.3vw 3vw #18daba1f;
+}
+.toggle.on .start,.toggle:not(.on) .pause {display:none}
+#library {
+  width:min(620px,84vw); max-height:82vh; padding:0; color:var(--ink); border-radius:30px;
+  background:linear-gradient(152deg,#18353b,#161e30); border:1px solid #ebfffe33; box-shadow:0 20px 70px #0008;
+}
+#library::backdrop {background:#040b15bc}
+.list-head {display:flex; align-items:center; justify-content:space-between; margin:22px 26px 12px; letter-spacing:-.055em}
+#dismiss {background:#ffffff12; border-radius:50%; width:46px; height:46px; display:grid; place-items:center}
+#dismiss svg {width:24px; height:24px}
+#noLists {margin:2em 1em 2.4em; text-align:center; line-height:1.75; word-break:keep-all; color:#c9d8df; font-size:clamp(16px,1.7vw,21px); letter-spacing:-.02em}
+#noLists strong {color:var(--mint)}
+#items:not(:empty) {padding:4px 24px 28px; display:grid; gap:10px; overflow:auto; max-height:calc(81vh - 95px)}
+#items button {display:flex; align-items:center; text-align:left; padding:1em; font-weight:570; font-size:20px; color:#f3f9ff; background:#ffffff0d; border-radius:15px; overflow-wrap:anywhere}
+#items button::before {content:''; margin:0 1em 0 .3em; border-left:13px solid var(--mint); border-top:9px solid transparent; border-bottom:9px solid transparent}
+@media (max-height:520px) {
+  .modes svg {height:1.5em}
+  .mode-buttons {gap:6px}
+  .mode-buttons button,.sound {border-radius:16px; font-size:12px}
+  .timeline {margin-top:1.5vh}
+  .music #track {font-size:18px}
+  .music #artist {font-size:13px}
+}
+@media (max-aspect-ratio:1/1) {
+  .music .grid {grid-template-rows:1fr 1.06fr .7fr .65fr}
+  .music .player,.modes {grid-column:1/-1}
+  .music .key {grid-column:auto; font-size:clamp(11px,2.5vw,20px)}
+  .music .grid {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .music .player {padding:0 4vw; gap:3vw}
+  .music .cover {width:24%; height:auto}
+  .sound {padding:0 6vw}
+  .music .source {font-size:12px}
+  .music .timeline {margin-top:1vh}
+  .mode-buttons button {font-size:13px; flex-direction:row; gap:5px}
+  .mode-buttons button svg {width:1.8em}
+}

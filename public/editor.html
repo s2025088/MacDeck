@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Deck · 덱 편집</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/editor.css">
+<script type="module" src="/editor.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/" title="연결 화면으로 돌아가기"><img src="/mark.svg" alt="">Mac Deck</a>
+  <h1>덱 편집</h1>
+  <p id="status" role="status">불러오는 중…</p>
+  <div id="toolbar" inert>
+    <button id="backup" class="pill" title="저장된 설정을 JSON 파일로 내려받기">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>백업
+    </button>
+    <button id="restore" class="pill">
+      <svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>복원
+    </button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+    <button id="save" class="primary" disabled>저장하기</button>
+  </div>
+</header>
+<div id="loading" hidden><button class="pill" id="reload">다시 불러오기</button></div>
+<main hidden>
+  <aside class="glass sidebar">
+    <div class="row"><h2>페이지</h2><small id="pageCount"></small></div>
+    <div id="pages" aria-label="페이지 선택"></div>
+    <button id="addPage" class="subtle"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>페이지 추가</button>
+    <div class="settings">
+      <label for="idle">대기 화면</label>
+      <select id="idle">
+        <option value="0">사용 안 함</option><option value="30">30초 후</option><option value="60">1분 후</option>
+        <option value="120">2분 후</option><option value="300">5분 후</option><option value="600">10분 후</option><option value="900">15분 후</option>
+      </select>
+      <label class="row" for="auto">앱별 자동 전환<input type="checkbox" role="switch" id="auto"></label>
+      <button id="rules" class="subtle" aria-haspopup="dialog">전환 규칙 <span id="ruleCount"></span><span class="chev">›</span></button>
+    </div>
+  </aside>
+  <section class="workspace">
+    <div class="workspace-head">
+      <button id="rename" title="페이지 이름 수정" aria-haspopup="dialog"><span></span>
+        <svg viewBox="0 0 24 24"><path d="m14 6 4 4m-15 11 5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L4 16z"/></svg>
+      </button>
+      <button id="undo" class="pill" title="마지막 편집 취소" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 3 3 9l6 6M3 9h11a6 6 0 0 1 0 12h-2"/></svg>실행 취소
+      </button>
+      <button id="resetPage" class="pill">기본 배치</button>
+      <button id="deletePage" class="pill danger" hidden>페이지 삭제</button>
+    </div>
+    <div class="frame">
+      <div class="deck-preview">
+        <div class="deck-header">
+          <div><img src="/mark.svg" alt=""> Mac Deck <span>⌄</span></div>
+          <span class="preview-state"><i class="dot"></i>미리보기</span>
+          <time id="time"></time>
+        </div>
+        <div id="grid"></div>
+        <nav id="nav" aria-label="고정 내비게이션 미리보기"></nav>
+      </div>
+    </div>
+    <div class="guide">
+      <svg viewBox="0 0 24 24"><path d="M3 3 21 10 13 13 10 21Z"/></svg>
+      <p>버튼을 클릭해 편집하거나 드래그해 자리를 바꾸세요.</p>
+    </div>
+    <p id="customTip" hidden>탭에서 왼쪽 위 Mac Deck을 누르거나 화면을 좌우로 쓸어 페이지를 바꿀 수 있어요.</p>
+  </section>
+  <aside class="glass inspector">
+    <div class="row"><h2>버튼 편집</h2><small id="index"></small></div>
+    <label for="label">버튼 이름</label>
+    <input type="text" id="label" maxlength="16" autocomplete="off" placeholder="동작 이름 사용">
+    <label for="tap">짧게 누르기</label><select id="tap"></select>
+    <label for="hold">길게 누르기</label><select id="hold"></select>
+    <p id="finishNote" hidden>끝내기는 1초 동안 꾹 눌러야 실행돼요.</p>
+    <div class="row field"><label>색상</label><small id="colorName"></small></div>
+    <div id="colors" role="group" aria-label="색상"></div>
+    <div class="row field"><label>아이콘</label><small id="iconName"></small></div>
+    <div id="icons" role="group" aria-label="아이콘"></div>
+    <div class="row tools">
+      <button class="pill" id="resetButton">기본 복원</button>
+      <button class="pill danger" id="clearButton">비우기</button>
+    </div>
+  </aside>
+</main>
+<footer hidden>
+  <a href="/">‹ &nbsp;연결 화면</a>
+  <span>앱, 문구, 플레이리스트는 맥 연결 화면에서 등록하세요.</span>
+  <button id="defaults">전체 기본값 복원</button>
+</footer>
+<dialog id="question" aria-labelledby="qTitle">
+  <form id="answer">
+    <h2 id="qTitle"></h2>
+    <p id="prompt"></p>
+    <input id="name" aria-label="페이지 이름" maxlength="12" autocomplete="off" placeholder="페이지 이름">
+    <div class="actions">
+      <button type="button" class="pill" id="cancel">취소</button>
+      <button class="primary" type="submit" id="confirm">확인</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="ruleEditor" aria-labelledby="ruleTitle">
+  <div class="row"><h2 id="ruleTitle">앱별 자동 전환</h2><button class="close" id="endRules" aria-label="닫기">×</button></div>
+  <p>맥에서 맨 앞에 있는 앱에 맞춰 탭의 페이지가 바뀌어요.</p>
+  <div id="ruleAdd">
+    <select id="app" aria-label="앱 선택"></select>
+    <select id="target" aria-label="이동할 페이지 선택"></select>
+    <button id="addRule" class="subtle">추가</button>
+  </div>
+  <div id="ruleRows"></div>
+  <p id="ruleHint" role="status"></p>
+  <div class="actions"><button class="primary" id="doneRules">완료</button></div>
+</dialog>
+</body>
+</html>

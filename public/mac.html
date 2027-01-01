@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Deck · 기기 연결</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/mac.css">
+<script type="module" src="/mac.mjs"></script>
+<script type="module" src="/favorites.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 class="brand"><img alt="" src="/mark.svg">Mac Deck</h1>
+    <div class="status" id="status"><span class="dot"></span><span id="state">연결 확인 중</span></div>
+    <nav class="mac-links">
+      <a class="home" href="/editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4m-15 11 5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L4 16z"/></svg>덱 편집</a>
+      <a class="home" href="/home" target="_blank" rel="noopener">홈 열기 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+  </header>
+  <section class="connect glass">
+    <div class="qr">
+      <img id="qr" alt="태블릿 접속 주소 QR 코드" hidden>
+      <p id="waiting">Wi-Fi 확인 중</p>
+    </div>
+    <div class="steps">
+      <div class="devices" aria-label="연결할 기기">
+        <button id="tablet" aria-pressed="true">갤럭시 탭</button>
+        <button id="iphone" aria-pressed="false">iPhone</button>
+      </div>
+      <p>같은 Wi-Fi에서 QR을 스캔하세요.<br><span id="deviceHelp">Chrome에 직접 입력할 때는 http://부터 쓰세요.</span></p>
+      <div class="address">
+        <a id="url" target="_blank" rel="noopener">주소 확인 중</a>
+        <button type="button" id="copy" hidden>복사</button>
+      </div>
+      <div class="pin-title">처음 연결할 때 입력할 PIN</div>
+      <div class="pin-row"><strong id="pin">··· ···</strong><button id="reset">연결 초기화</button></div>
+    </div>
+  </section>
+  <section class="access glass">
+    <div>
+      <h2>맥 권한 설정</h2>
+      <p>창 정렬, 화면 잠금, 문구 붙여넣기, 방해금지, 화면 캡처에는 손쉬운 사용 권한이 필요해요.</p>
+      <p id="lock">시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 MacDeck을 켜세요.</p>
+    </div>
+    <button class="primary" id="grant">손쉬운 사용 권한 요청</button>
+    <div>
+      <p><b>화면 녹화 (선택)</b>　주 화면과 시스템 소리를 동영상 폴더에 저장해요. 마이크는 제외해요.</p>
+      <p id="captureInfo" role="status">권한이 없어도 캡처 도구 막대에서 직접 녹화를 시작할 수 있어요.</p>
+    </div>
+    <button id="grantCapture">화면 기록 권한 요청</button>
+    <p class="automation"><span id="music">처음 음악을 재생할 때 Spotify 제어를 허용하세요.</span> 다크 모드를 처음 켤 때는 MacDeck의 System Events 제어를 허용하세요.</p>
+  </section>
+  <section class="manage" aria-label="미디어 및 맥 조작 설정">
+    <button class="glass" id="openMusic" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24"><path d="M2 5h17M2 11h10M2 17h8M18 12v9m-4.5-4.5h9"/></svg>
+      플레이리스트 등록 <span id="count"></span><span class="arrow">›</span>
+    </button>
+    <button class="glass" id="openYoutube" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24"><rect x="1.5" y="4.7" width="21" height="14.6" rx="4"/><path fill="currentColor" stroke="none" d="M10 8.5v7L16 12z"/></svg>
+      Safari 유튜브 연결 <span id="enabled"></span><span class="arrow">›</span>
+    </button>
+    <button class="glass" id="openApps" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 6.5h7M17.5 3v7"/></svg>
+      자주 쓰는 앱 <span id="appCount"></span><span class="arrow">›</span>
+    </button>
+    <button class="glass" id="openPhrases" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-8l-5 3v-3a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3zM7 9h10M7 13h6"/></svg>
+      자주 쓰는 문구 <span id="phraseCount"></span><span class="arrow">›</span>
+    </button>
+  </section>
+  <dialog id="favorites" aria-labelledby="favTitle">
+    <div class="dialog-head">
+      <h2 id="favTitle">맥 조작 설정</h2>
+      <button id="favClose" aria-label="닫기">×</button>
+    </div>
+    <div class="devices" role="group" aria-label="편집할 항목">
+      <button id="favApps" aria-controls="appsPanel" aria-pressed="true">앱 <span id="appTotal"></span></button>
+      <button id="favPhrases" aria-controls="phrasesPanel" aria-pressed="false">문구 <span id="phraseTotal"></span></button>
+    </div>
+    <div id="favLoading" role="status">목록을 불러오는 중…</div>
+    <section id="appsPanel" hidden>
+      <p>탭에서 열거나 종료할 앱을 선택하세요. 최대 12개까지 등록할 수 있어요.</p>
+      <div class="app-columns">
+        <div class="app-catalog">
+          <input type="search" id="appSearch" placeholder="앱 이름 검색" aria-label="앱 이름 검색" spellcheck="false" autocomplete="off">
+          <div id="availableApps" role="group" aria-label="등록 가능한 앱"></div>
+        </div>
+        <div class="app-selection">
+          <h3>선택한 앱</h3>
+          <div id="selectedApps"></div>
+        </div>
+      </div>
+    </section>
+    <section id="phrasesPanel" hidden>
+      <p>탭에서 문구를 누르면 맥에서 입력 중인 곳에 붙여넣어요. <strong>비밀번호나 개인정보는 등록하지 마세요.</strong></p>
+      <div class="phrase-head">
+        <span>버튼 이름 20자 · 한 줄 문구 500자 이내</span>
+        <button id="addPhrase">＋ 문구 추가</button>
+      </div>
+      <div id="phraseRows"></div>
+      <template id="phraseTemplate">
+        <div class="phrase-row">
+          <input type="text" maxlength="20" placeholder="버튼 이름" autocomplete="off" required>
+          <input type="text" maxlength="500" placeholder="붙여넣을 문구" autocomplete="off" required>
+          <button>삭제</button>
+        </div>
+      </template>
+    </section>
+    <div class="fav-actions">
+      <span id="favStatus" role="status"></span>
+      <button id="favSave" class="primary" disabled>저장하기</button>
+    </div>
+  </dialog>
+  <dialog id="registration" aria-labelledby="registerTitle">
+    <div class="dialog-head"><h2 id="registerTitle">플레이리스트 등록</h2><button class="close" aria-label="닫기">×</button></div>
+    <p>Spotify에서 플레이리스트의 ··· → 공유 → 링크 복사를 누르세요. 같은 링크로 다시 등록하면 이름과 시작 곡이 바뀝니다.</p>
+    <form id="addList">
+      <label>탭에 표시할 이름<input required id="nickname" maxlength="40" placeholder="예) 아침 등교길"></label>
+      <label>플레이리스트 링크<input required id="link" maxlength="500" placeholder="https://open.spotify.com/playlist/…" autocomplete="off" spellcheck="false"></label>
+      <details>
+        <summary>시작 곡 지정하기 (선택)</summary>
+        <label>목록에 있는 곡의 공유 링크<input id="first" maxlength="500" placeholder="https://open.spotify.com/track/…" autocomplete="off" spellcheck="false"></label>
+      </details>
+      <button type="submit" class="primary">탭에 등록하기</button>
+    </form>
+    <p class="note" id="feedback" role="status"></p>
+    <div id="saved"></div>
+  </dialog>
+  <dialog id="youtubeLink" aria-labelledby="ytTitle">
+    <div class="dialog-head"><h2 id="ytTitle">Safari 유튜브 연결</h2><button class="close" aria-label="닫기">×</button></div>
+    <p>탭에서 유튜브 영상을 조작하고 아이폰에서 재생 정보를 볼 수 있습니다. 두 앱이 같이 재생되면 먼저 틀었던 쪽을 멈춥니다.</p>
+    <ol>
+      <li>Safari 설정 → 고급 → <b>웹 개발자를 위한 기능 보기</b>를 켜세요.</li>
+      <li>설정 → 개발자 → <b>Apple 이벤트에서 JavaScript 허용</b>을 켜세요.</li>
+      <li>Safari에서 유튜브 영상을 연 후 아래 버튼을 누르고 MacDeck의 Safari 제어를 허용하세요.</li>
+    </ol>
+    <p>이 설정은 Safari 전체에 적용됩니다. MacDeck은 유튜브 탭에서만 정해진 스크립트를 실행합니다. 맥 영상의 전체화면 전환이 막히면 손쉬운 사용 권한으로 유튜브의 F 단축키를 시도합니다.</p>
+    <p class="note" id="ytResult" role="status"></p>
+    <button type="button" id="ytEnable" class="primary">Safari 연결하기</button>
+  </dialog>
+  <footer>이 창을 닫아도 덱은 작동합니다. 주소와 PIN은 Safari에서 <a href="/">127.0.0.1:4765</a>를 열면 다시 볼 수 있어요.</footer>
+</main>
+</body>
+</html>
